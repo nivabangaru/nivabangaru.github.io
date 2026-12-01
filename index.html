@@ -7,17 +7,17 @@
 <meta name="description" content="Niva Bangaru is a first-year Mechanical Engineering student at the University of Michigan interested in medical technology and healthcare consulting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #14284b;
-    --navy-soft: #1f3a66;
-    --cream: #f8f3e8;
-    --cream-card: #fffcf5;
-    --cream-line: #e3d9c2;
-    --text: #1c2740;
-    --muted: #46536e;
-    --highlight: #ecd999;
+    --navy: #0b2a6b;
+    --navy-soft: #1b44a0;
+    --bg: #f6f8fc;
+    --alt: #eaf0fa;
+    --card: #ffffff;
+    --line: #d6dfef;
+    --text: #0f1b33;
+    --muted: #3f4f6b;
     --max: 1100px;
     --display: "Playfair Display", Georgia, "Times New Roman", serif;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -31,7 +31,7 @@
 
   body {
     margin: 0;
-    background: var(--cream);
+    background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     font-size: 1.05rem;
@@ -47,7 +47,7 @@
 
   a { color: var(--navy); }
   a:focus-visible, .btn:focus-visible {
-    outline: 3px solid #b8892b;
+    outline: 3px solid #e0a526;
     outline-offset: 3px;
   }
 
@@ -55,7 +55,7 @@
     position: absolute;
     left: -999px;
     top: 0;
-    background: var(--cream);
+    background: var(--bg);
     color: var(--navy);
     padding: 0.5rem 1rem;
     z-index: 100;
@@ -67,8 +67,10 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--cream);
-    border-bottom: 1px solid var(--cream-line);
+    background: rgba(246, 248, 252, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
   .nav {
     max-width: var(--max);
@@ -96,7 +98,7 @@
     width: 42px;
     height: 42px;
     background: var(--navy);
-    color: var(--cream);
+    color: #ffffff;
     border-radius: 10px;
     font-family: var(--display);
     font-weight: 500;
@@ -120,15 +122,91 @@
   }
   .nav ul a:hover { color: var(--navy); border-bottom-color: var(--navy); }
 
-  /* Intro */
-  .hero { padding: 4.5rem 1.25rem 5rem; }
-  .hero-grid {
+  /* Intro with moving background */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 1.25rem 5.5rem;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .gridlines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(11, 42, 107, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11, 42, 107, 0.07) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 50%, #000 25%, transparent 78%);
+    animation: gridmove 40s linear infinite;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    will-change: transform;
+  }
+  .b1 {
+    width: min(540px, 90vw);
+    height: min(540px, 90vw);
+    top: -140px;
+    right: -100px;
+    background: radial-gradient(circle at 30% 30%, #2f5fd0, #0b2a6b 70%);
+    opacity: 0.3;
+    animation: drift1 20s ease-in-out infinite alternate;
+  }
+  .b2 {
+    width: min(440px, 80vw);
+    height: min(440px, 80vw);
+    bottom: -160px;
+    left: -120px;
+    background: #6f9bff;
+    opacity: 0.4;
+    animation: drift2 24s ease-in-out infinite alternate;
+  }
+  .b3 {
+    width: min(320px, 60vw);
+    height: min(320px, 60vw);
+    top: 38%;
+    left: 48%;
+    background: #1b44a0;
+    opacity: 0.2;
+    animation: drift3 28s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-90px, 70px) scale(1.12); }
+    100% { transform: translate(-30px, 150px) scale(0.95); }
+  }
+  @keyframes drift2 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(110px, -60px) scale(1.15); }
+    100% { transform: translate(40px, -130px) scale(1); }
+  }
+  @keyframes drift3 {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(-120px, -50px) scale(1.2); }
+    100% { transform: translate(80px, 60px) scale(0.9); }
+  }
+  @keyframes gridmove {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 52px 52px, 52px 52px; }
+  }
+
+  .hero-inner {
+    width: 100%;
     max-width: var(--max);
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 3.5rem;
-    align-items: center;
   }
   .eyebrow {
     font-family: var(--mono);
@@ -141,83 +219,42 @@
   .hero h1 {
     font-family: var(--display);
     font-weight: 400;
-    font-size: clamp(3rem, 8.5vw, 6rem);
-    line-height: 1.02;
+    font-size: clamp(3.2rem, 11vw, 7.5rem);
+    line-height: 1;
     letter-spacing: -0.02em;
-    margin: 0 0 1.75rem;
+    margin: 0 0 2rem;
   }
   .tagline {
     font-family: var(--serif);
-    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
-    line-height: 1.3;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    line-height: 1.25;
     color: var(--text);
     margin: 0 0 1.5rem;
-    max-width: 36rem;
+    max-width: 40rem;
   }
-  mark {
-    background: linear-gradient(180deg, transparent 52%, var(--highlight) 52%);
-    color: inherit;
-    padding: 0 0.15em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
+  .tagline em { font-style: italic; color: var(--navy); }
   .lede {
     color: var(--muted);
     font-size: 1.1rem;
     max-width: 34rem;
-    margin: 0 0 2rem;
+    margin: 0 0 2.25rem;
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn {
     display: inline-block;
-    padding: 0.85rem 1.6rem;
+    padding: 0.85rem 1.7rem;
     border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
-    border: 1px solid var(--cream-line);
+    border: 1px solid var(--line);
   }
-  .btn-solid { background: var(--navy); color: var(--cream); border-color: var(--navy); }
-  .btn-solid:hover { background: var(--navy-soft); }
-  .btn-line { background: var(--cream-card); color: var(--navy); }
+  .btn-solid { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+  .btn-solid:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
+  .btn-line { background: var(--card); color: var(--navy); }
   .btn-line:hover { border-color: var(--navy); }
 
-  /* At a glance card */
-  .glance {
-    background: var(--cream-card);
-    border: 1px solid var(--cream-line);
-    border-radius: 18px;
-    padding: 1.6rem 2rem 1rem;
-  }
-  .glance-title {
-    font-family: var(--mono);
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin: 0 0 1rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px dotted var(--cream-line);
-  }
-  .glance dl { margin: 0; }
-  .glance .row {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px dotted var(--cream-line);
-  }
-  .glance .row:last-child { border-bottom: 0; }
-  .glance dt {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    color: var(--muted);
-    padding-top: 0.2rem;
-  }
-  .glance dd { margin: 0; color: var(--text); }
-
   /* Sections */
-  section { padding: 3.5rem 1.25rem; border-top: 1px solid var(--cream-line); }
+  section { padding: 3.5rem 1.25rem; border-top: 1px solid var(--line); }
   .wrap { max-width: var(--max); margin: 0 auto; }
   .section-title {
     font-family: var(--display);
@@ -225,14 +262,14 @@
     font-size: 2.1rem;
     padding-bottom: 0.6rem;
     margin-bottom: 1.75rem;
-    border-bottom: 2px solid var(--cream-line);
+    border-bottom: 2px solid var(--line);
   }
 
   .about p { max-width: 42rem; margin: 0 0 1rem; }
 
   .card {
-    background: var(--cream-card);
-    border: 1px solid var(--cream-line);
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 1.4rem 1.5rem;
     margin-bottom: 1.25rem;
@@ -262,7 +299,7 @@
     margin: 2.5rem 0 1rem;
   }
 
-  .alt { background: #f1e9d6; }
+  .alt { background: var(--alt); }
 
   .award-list { margin: 0; padding-left: 1.2rem; }
   .award-list li { margin-bottom: 0.5rem; }
@@ -277,7 +314,7 @@
   }
   .tags li {
     background: var(--navy);
-    color: var(--cream);
+    color: #ffffff;
     padding: 0.3rem 0.85rem;
     border-radius: 999px;
     font-size: 0.95rem;
@@ -287,18 +324,18 @@
   /* Contact */
   .contact {
     background: var(--navy);
-    color: var(--cream);
+    color: #f6f8fc;
   }
-  .contact h2 { color: var(--cream); }
+  .contact h2 { color: #ffffff; }
   .contact .section-title { border-bottom-color: var(--navy-soft); }
-  .contact a { color: var(--cream); }
-  .contact a:focus-visible { outline-color: #f0c96b; }
+  .contact a { color: #ffffff; }
+  .contact a:focus-visible { outline-color: #f5c862; }
   .contact ul { list-style: none; margin: 0; padding: 0; }
   .contact li { margin-bottom: 0.8rem; }
 
   footer {
     background: var(--navy);
-    color: #e6d9b8;
+    color: #c9d6f2;
     text-align: center;
     padding: 1.25rem;
     font-size: 0.9rem;
@@ -306,15 +343,17 @@
   }
 
   @media (max-width: 860px) {
-    .hero { padding: 3rem 1.25rem 3.5rem; }
-    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero { min-height: 70vh; padding: 3.5rem 1.25rem 4rem; }
   }
 
   @media (max-width: 520px) {
     section { padding: 2.75rem 1.25rem; }
     .nav ul a { font-size: 0.92rem; }
-    .glance { padding: 1.3rem 1.25rem 0.6rem; }
-    .glance .row { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .gridlines, .blob { animation: none; }
   }
 </style>
 </head>
@@ -338,29 +377,21 @@
 <main id="main">
 
   <div class="hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <p class="eyebrow">Mechanical Engineering &middot; University of Michigan</p>
-        <h1>Niva Bangaru</h1>
-        <p class="tagline">I'm a first-year engineering student. I care about <mark>medical technology, space, and people</mark>.</p>
-        <p class="lede">Freshman studying Mechanical Engineering at the University of Michigan. Interested in medical technology and healthcare consulting.</p>
-        <div class="btn-row">
-          <a class="btn btn-solid" href="mailto:nbangaru@umich.edu">Email me</a>
-          <a class="btn btn-line" href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
+    <div class="hero-bg" aria-hidden="true">
+      <div class="gridlines"></div>
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">Mechanical Engineering &middot; University of Michigan</p>
+      <h1>Niva Bangaru</h1>
+      <p class="tagline">I care about <em>medical technology, space, and people</em>.</p>
+      <p class="lede">Freshman studying Mechanical Engineering at the University of Michigan. Interested in medical technology and healthcare consulting.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="mailto:nbangaru@umich.edu">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
-
-      <aside class="glance">
-        <h2 class="glance-title">At a glance</h2>
-        <dl>
-          <div class="row"><dt>Studying</dt><dd>Mechanical Engineering, University of Michigan</dd></div>
-          <div class="row"><dt>Graduating</dt><dd>May 2030</dd></div>
-          <div class="row"><dt>Interested in</dt><dd>Medical technology and healthcare consulting</dd></div>
-          <div class="row"><dt>Research</dt><dd>Athari Biosciences and George Mason University</dd></div>
-          <div class="row"><dt>Led</dt><dd>Propulsion subteam, Caelus Rocketry</dd></div>
-          <div class="row"><dt>Off-hours</dt><dd>Classical Kuchipudi dance</dd></div>
-        </dl>
-      </aside>
     </div>
   </div>
 
