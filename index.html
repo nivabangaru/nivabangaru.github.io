@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Niva Bangaru | Portfolio</title>
 <meta name="description" content="Niva Bangaru is a first-year Mechanical Engineering student at the University of Michigan interested in medical technology and healthcare consulting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #14284b;
@@ -14,7 +17,12 @@
     --cream-line: #e3d9c2;
     --text: #1c2740;
     --muted: #46536e;
-    --max: 960px;
+    --highlight: #ecd999;
+    --max: 1100px;
+    --display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -25,13 +33,13 @@
     margin: 0;
     background: var(--cream);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--sans);
     font-size: 1.05rem;
     line-height: 1.65;
   }
 
   h1, h2, h3 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--serif);
     color: var(--navy);
     line-height: 1.2;
     margin: 0 0 0.5rem;
@@ -59,24 +67,41 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--navy);
-    border-bottom: 1px solid var(--navy-soft);
+    background: var(--cream);
+    border-bottom: 1px solid var(--cream-line);
   }
   .nav {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0.75rem 1.25rem;
+    padding: 0.9rem 1.25rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
+    gap: 0.6rem 1.5rem;
   }
   .brand {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.2rem;
-    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--navy);
     text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 10px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
   }
   .nav ul {
     list-style: none;
@@ -84,62 +109,120 @@
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem 1.6rem;
   }
   .nav ul a {
-    color: var(--cream);
+    color: var(--muted);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     padding: 0.25rem 0;
     border-bottom: 2px solid transparent;
   }
-  .nav ul a:hover { border-bottom-color: var(--cream); }
-  .nav a:focus-visible { outline-color: #f0c96b; }
+  .nav ul a:hover { color: var(--navy); border-bottom-color: var(--navy); }
 
   /* Intro */
-  .hero {
-    background: var(--navy);
-    color: var(--cream);
-    padding: 4rem 1.25rem 4.5rem;
-  }
-  .hero-inner { max-width: var(--max); margin: 0 auto; }
-  .hero h1 {
-    color: var(--cream);
-    font-size: clamp(2.2rem, 7vw, 3.6rem);
-    margin-bottom: 0.75rem;
-  }
-  .hero p {
-    max-width: 38rem;
-    font-size: 1.2rem;
-    margin: 0 0 1.75rem;
+  .hero { padding: 4.5rem 1.25rem 5rem; }
+  .hero-grid {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
   }
   .eyebrow {
+    font-family: var(--mono);
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     font-size: 0.85rem;
-    margin-bottom: 0.75rem;
-    color: #e6d9b8;
+    color: var(--navy-soft);
+    margin: 0 0 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(3rem, 8.5vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.75rem;
+  }
+  .tagline {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+    line-height: 1.3;
+    color: var(--text);
+    margin: 0 0 1.5rem;
+    max-width: 36rem;
+  }
+  mark {
+    background: linear-gradient(180deg, transparent 52%, var(--highlight) 52%);
+    color: inherit;
+    padding: 0 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .lede {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 34rem;
+    margin: 0 0 2rem;
   }
   .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .btn {
     display: inline-block;
-    padding: 0.7rem 1.3rem;
-    border-radius: 6px;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
-    border: 2px solid var(--cream);
+    border: 1px solid var(--cream-line);
   }
-  .btn-solid { background: var(--cream); color: var(--navy); }
-  .btn-solid:hover { background: #fff; }
-  .btn-line { color: var(--cream); }
-  .btn-line:hover { background: var(--navy-soft); }
-  .hero .btn:focus-visible { outline-color: #f0c96b; }
+  .btn-solid { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+  .btn-solid:hover { background: var(--navy-soft); }
+  .btn-line { background: var(--cream-card); color: var(--navy); }
+  .btn-line:hover { border-color: var(--navy); }
+
+  /* At a glance card */
+  .glance {
+    background: var(--cream-card);
+    border: 1px solid var(--cream-line);
+    border-radius: 18px;
+    padding: 1.6rem 2rem 1rem;
+  }
+  .glance-title {
+    font-family: var(--mono);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px dotted var(--cream-line);
+  }
+  .glance dl { margin: 0; }
+  .glance .row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px dotted var(--cream-line);
+  }
+  .glance .row:last-child { border-bottom: 0; }
+  .glance dt {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+  }
+  .glance dd { margin: 0; color: var(--text); }
 
   /* Sections */
-  section { padding: 3.5rem 1.25rem; }
+  section { padding: 3.5rem 1.25rem; border-top: 1px solid var(--cream-line); }
   .wrap { max-width: var(--max); margin: 0 auto; }
   .section-title {
-    font-size: 1.9rem;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 2.1rem;
     padding-bottom: 0.6rem;
     margin-bottom: 1.75rem;
     border-bottom: 2px solid var(--cream-line);
@@ -150,12 +233,17 @@
   .card {
     background: var(--cream-card);
     border: 1px solid var(--cream-line);
-    border-radius: 8px;
+    border-radius: 12px;
     padding: 1.4rem 1.5rem;
     margin-bottom: 1.25rem;
   }
-  .card h3 { font-size: 1.25rem; }
-  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .card h3 { font-size: 1.4rem; font-weight: 500; }
+  .meta {
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin: 0 0 0.85rem;
+  }
   .card ul { margin: 0; padding-left: 1.2rem; }
   .card li { margin-bottom: 0.4rem; }
   .card p { margin: 0; }
@@ -169,7 +257,8 @@
   .grid .card { margin-bottom: 0; }
 
   .subhead {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    font-weight: 500;
     margin: 2.5rem 0 1rem;
   }
 
@@ -189,7 +278,7 @@
   .tags li {
     background: var(--navy);
     color: var(--cream);
-    padding: 0.3rem 0.8rem;
+    padding: 0.3rem 0.85rem;
     border-radius: 999px;
     font-size: 0.95rem;
     margin: 0;
@@ -216,10 +305,16 @@
     border-top: 1px solid var(--navy-soft);
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 860px) {
     .hero { padding: 3rem 1.25rem 3.5rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  @media (max-width: 520px) {
     section { padding: 2.75rem 1.25rem; }
-    .nav ul a { font-size: 0.9rem; }
+    .nav ul a { font-size: 0.92rem; }
+    .glance { padding: 1.3rem 1.25rem 0.6rem; }
+    .glance .row { grid-template-columns: 1fr; gap: 0.1rem; }
   }
 </style>
 </head>
@@ -228,7 +323,7 @@
 
 <header class="site-header">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#top">Niva Bangaru</a>
+    <a class="brand" href="#top"><span class="badge" aria-hidden="true">NB</span>Niva Bangaru</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -243,14 +338,29 @@
 <main id="main">
 
   <div class="hero" id="top">
-    <div class="hero-inner">
-      <p class="eyebrow">University of Michigan &middot; Mechanical Engineering</p>
-      <h1>Hi, I'm Niva.</h1>
-      <p>I'm a first-year engineering student. I care about medical technology, space, and the places where the two meet.</p>
-      <div class="btn-row">
-        <a class="btn btn-solid" href="mailto:nbangaru@umich.edu">Email me</a>
-        <a class="btn btn-line" href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Mechanical Engineering &middot; University of Michigan</p>
+        <h1>Niva Bangaru</h1>
+        <p class="tagline">I'm a first-year engineering student. I care about <mark>medical technology, space, and people</mark>.</p>
+        <p class="lede">Freshman studying Mechanical Engineering at the University of Michigan. Interested in medical technology and healthcare consulting.</p>
+        <div class="btn-row">
+          <a class="btn btn-solid" href="mailto:nbangaru@umich.edu">Email me</a>
+          <a class="btn btn-line" href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
+
+      <aside class="glance">
+        <h2 class="glance-title">At a glance</h2>
+        <dl>
+          <div class="row"><dt>Studying</dt><dd>Mechanical Engineering, University of Michigan</dd></div>
+          <div class="row"><dt>Graduating</dt><dd>May 2030</dd></div>
+          <div class="row"><dt>Interested in</dt><dd>Medical technology and healthcare consulting</dd></div>
+          <div class="row"><dt>Research</dt><dd>Athari Biosciences and George Mason University</dd></div>
+          <div class="row"><dt>Led</dt><dd>Propulsion subteam, Caelus Rocketry</dd></div>
+          <div class="row"><dt>Off-hours</dt><dd>Classical Kuchipudi dance</dd></div>
+        </dl>
+      </aside>
     </div>
   </div>
 
