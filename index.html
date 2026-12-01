@@ -141,4 +141,298 @@
   .section-title {
     font-size: 1.9rem;
     padding-bottom: 0.6rem;
-    margin-bottom:
+    margin-bottom: 1.75rem;
+    border-bottom: 2px solid var(--cream-line);
+  }
+
+  .about p { max-width: 42rem; margin: 0 0 1rem; }
+
+  .card {
+    background: var(--cream-card);
+    border: 1px solid var(--cream-line);
+    border-radius: 8px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 { font-size: 1.25rem; }
+  .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.4rem; }
+  .card p { margin: 0; }
+  .card .card-link { margin-top: 0.9rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+  .grid .card { margin-bottom: 0; }
+
+  .subhead {
+    font-size: 1.3rem;
+    margin: 2.5rem 0 1rem;
+  }
+
+  .alt { background: #f1e9d6; }
+
+  .award-list { margin: 0; padding-left: 1.2rem; }
+  .award-list li { margin-bottom: 0.5rem; }
+
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tags li {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .contact h2 { color: var(--cream); }
+  .contact .section-title { border-bottom-color: var(--navy-soft); }
+  .contact a { color: var(--cream); }
+  .contact a:focus-visible { outline-color: #f0c96b; }
+  .contact ul { list-style: none; margin: 0; padding: 0; }
+  .contact li { margin-bottom: 0.8rem; }
+
+  footer {
+    background: var(--navy);
+    color: #e6d9b8;
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--navy-soft);
+  }
+
+  @media (max-width: 520px) {
+    .hero { padding: 3rem 1.25rem 3.5rem; }
+    section { padding: 2.75rem 1.25rem; }
+    .nav ul a { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">Niva Bangaru</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#involvement">Involvement</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">University of Michigan &middot; Mechanical Engineering</p>
+      <h1>Hi, I'm Niva.</h1>
+      <p>I'm a first-year engineering student. I care about medical technology, space, and the places where the two meet.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="mailto:nbangaru@umich.edu">Email me</a>
+        <a class="btn btn-line" href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2 class="section-title">About</h2>
+      <p>I'm a freshman studying Mechanical Engineering at the University of Michigan. I'm interested in medical technology and healthcare consulting.</p>
+      <p>In high school, I did research in biotech and aerospace. I led a rocket propulsion team. I also ran a STEM outreach club for younger students.</p>
+      <p>I'm very social, so I do my best work with a team. Outside of class, I have danced classical Kuchipudi for over a decade. I speak Telugu fluently and I'm working on my Spanish.</p>
+    </div>
+  </section>
+
+  <section id="experience" class="alt">
+    <div class="wrap">
+      <h2 class="section-title">Experience</h2>
+
+      <article class="card">
+        <h3>Research and Development Intern</h3>
+        <p class="meta">Athari Biosciences &middot; Sterling, VA &middot; June 2025 to August 2026</p>
+        <ul>
+          <li>Spent 300+ hours working with the Chief Scientific Officer.</li>
+          <li>Engineered a lentiviral vector designed to reduce muscle atrophy in microgravity environments.</li>
+          <li>Was selected to present my findings at the Annual Biomedical Research Conference for Minoritized Scientists (ABRCMS).</li>
+        </ul>
+        <p class="card-link"><a href="https://www.loudounnow.com/business/sterling-startup-trains-next-generation-of-bioengineers-scientists/article_32fb1d8e-76c9-4241-9f6d-52e31c149473.html" target="_blank" rel="noopener noreferrer">Read the Loudoun Now article about Athari Biosciences</a></p>
+      </article>
+
+      <article class="card">
+        <h3>Laboratory Research Assistant</h3>
+        <p class="meta">George Mason University, Mechanical Engineering &middot; Fairfax, VA &middot; June 2025 to August 2026</p>
+        <ul>
+          <li>Worked with a faculty advisor to engineer biosensor components for real-time monitoring of muscle atrophy in microgravity environments.</li>
+          <li>Contributed to an interdisciplinary exoskeleton design project. The goal was to assist motor function for Parkinson's Disease patients.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Radiation Specialist, Human Factors Team</h3>
+        <p class="meta">Virginia Aerospace Science and Technology Scholars Academy &middot; NASA Langley Research Center &middot; July 26 to August 1, 2025</p>
+        <ul>
+          <li>Led radiation protection research for a Mars mission design project. I looked at cosmic ray exposure and worked on crew shielding strategies.</li>
+          <li>Worked with NASA scientists and engineers through hands-on activities, technical seminars, and facility tours.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="involvement">
+    <div class="wrap">
+      <h2 class="section-title">Leadership and Involvement</h2>
+
+      <article class="card">
+        <h3>Propulsion Subteam Lead</h3>
+        <p class="meta">Caelus Rocketry Team &middot; Fairfax, VA &middot; October 2024 to June 2026</p>
+        <ul>
+          <li>Led propulsion system development for Callisto Engine 1.5. This included technical design and testing protocols.</li>
+          <li>The team's mission is to become the first high school team to launch a liquid-fueled rocket to space.</li>
+          <li>Oversaw static fire testing of Callisto Engine 1, an ethanol and nitrous-oxide bipropellant engine, in October 2025.</li>
+          <li>Presented propulsion research and testing results at George Mason University Space Day.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>President and Member</h3>
+        <p class="meta">Lightridge Girls in STEM Club &middot; Aldie, VA &middot; August 2024 to June 2026</p>
+        <ul>
+          <li>Led volunteer-driven STEM outreach for 1,000+ elementary and middle school students. We ran interactive workshops on topics like chemical reactions.</li>
+          <li>Organized fundraising to keep our programs running.</li>
+          <li>Built partnerships with organizations including Virginia Girls in STEM and Women in BIO for networking and career resources.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Executive Team Director and Competitor</h3>
+        <p class="meta">DECA &middot; Aldie, VA &middot; August 2022 to June 2026</p>
+        <ul>
+          <li>Organized events including practice sessions, workshops, and meetings.</li>
+          <li>Coordinated school-wide participation in regional and state competitions. I also competed at the international level.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Vice President and Competitor, Aerospace</h3>
+        <p class="meta">Lightridge High School First Competitive Science Olympiad Team &middot; Aldie, VA &middot; August 2024 to June 2026</p>
+        <ul>
+          <li>Coordinated team logistics and competition prep. This included organizing practices, managing equipment, and mentoring teammates.</li>
+          <li>Helped with fundraising and team communications.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <h2 class="section-title">Projects and Highlights</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Lentiviral Vector for Muscle Atrophy</h3>
+          <p>Engineered at Athari Biosciences to reduce muscle atrophy in microgravity. Selected for presentation at ABRCMS.</p>
+        </article>
+        <article class="card">
+          <h3>Muscle Atrophy Biosensor</h3>
+          <p>Biosensor components for real-time monitoring of muscle atrophy in microgravity, built with a faculty advisor at George Mason University.</p>
+        </article>
+        <article class="card">
+          <h3>Parkinson's Exoskeleton</h3>
+          <p>Contributed to an exoskeleton design project meant to assist motor function for Parkinson's Disease patients.</p>
+        </article>
+        <article class="card">
+          <h3>Mars Radiation Shielding</h3>
+          <p>Researched cosmic ray exposure and crew shielding strategies for a Mars mission design project at NASA Langley.</p>
+        </article>
+        <article class="card">
+          <h3>Callisto Rocket Engines</h3>
+          <p>Led propulsion development for Callisto Engine 1.5 and oversaw static fire testing of Callisto Engine 1 with Caelus Rocketry.</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">Awards and recognition</h3>
+      <div class="card">
+        <ul class="award-list">
+          <li>Top 100 Emerging Innovators of 2026</li>
+          <li>2nd place at the DECA State Competition and international competitor (2023, 2024, and 2025)</li>
+          <li>VHSL State Championship in debate (2026)</li>
+          <li>3rd place in Lincoln-Douglas debate at the VHSL super regionals conference (2024 and 2025)</li>
+          <li>2nd place at the TiE Young Entrepreneurs Pitch Competition</li>
+          <li>Global Finalist for The Diamond Challenge</li>
+          <li>500+ volunteer hours and NEST4US Student Ambassador</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2 class="section-title">Skills</h2>
+
+      <h3 class="subhead" style="margin-top:0;">Engineering and research</h3>
+      <ul class="tags">
+        <li>Biosensor development</li>
+        <li>Lentiviral vector engineering</li>
+        <li>Propulsion system development</li>
+        <li>Static fire testing</li>
+        <li>Radiation shielding research</li>
+        <li>CAD in Onshape</li>
+      </ul>
+
+      <h3 class="subhead">Leadership and communication</h3>
+      <ul class="tags">
+        <li>Team leadership</li>
+        <li>Event organizing</li>
+        <li>Fundraising</li>
+        <li>Presenting research</li>
+        <li>Debate and public speaking</li>
+        <li>STEM outreach and mentoring</li>
+      </ul>
+
+      <h3 class="subhead">Languages</h3>
+      <ul class="tags">
+        <li>Telugu (fluent)</li>
+        <li>Spanish (intermediate)</li>
+        <li>English</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contact</h2>
+      <p>I'd love to hear from you. The best way to reach me is by email.</p>
+      <ul>
+        <li>Email: <a href="mailto:nbangaru@umich.edu">nbangaru@umich.edu</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/nivabangaru" target="_blank" rel="noopener noreferrer">linkedin.com/in/nivabangaru</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Niva Bangaru</p>
+</footer>
+</body>
+</html>
