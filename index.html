@@ -264,45 +264,83 @@
     margin-bottom: 1.75rem;
     border-bottom: 2px solid var(--line);
   }
+  .alt { background: var(--alt); }
 
   .about p { max-width: 42rem; margin: 0 0 1rem; }
 
+  /* Experience entries */
+  .role { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+  .role:first-of-type { border-top: 0; padding-top: 0.5rem; }
+  .role:last-of-type { padding-bottom: 0; }
+  .role h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.7rem;
+    margin-bottom: 0.3rem;
+  }
+  .meta {
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin: 0 0 1.25rem;
+  }
+  .copy { max-width: 46rem; }
+  .copy p { margin: 0 0 1rem; }
+  .copy ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  .copy li { margin-bottom: 0.4rem; }
+
+  /* Image slots */
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .shot { margin: 0; }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  .ph {
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    border: 1px dashed var(--navy-soft);
+    border-radius: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+
+  /* Cards, projects, skills */
   .card {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 1.4rem 1.5rem;
-    margin-bottom: 1.25rem;
   }
   .card h3 { font-size: 1.4rem; font-weight: 500; }
-  .meta {
-    font-family: var(--mono);
-    color: var(--muted);
-    font-size: 0.82rem;
-    margin: 0 0 0.85rem;
-  }
-  .card ul { margin: 0; padding-left: 1.2rem; }
-  .card li { margin-bottom: 0.4rem; }
   .card p { margin: 0; }
-  .card .card-link { margin-top: 0.9rem; }
+  .card ul { margin: 0; padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.5rem; }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 1.25rem;
   }
-  .grid .card { margin-bottom: 0; }
 
   .subhead {
     font-size: 1.4rem;
     font-weight: 500;
     margin: 2.5rem 0 1rem;
   }
-
-  .alt { background: var(--alt); }
-
-  .award-list { margin: 0; padding-left: 1.2rem; }
-  .award-list li { margin-bottom: 0.5rem; }
 
   .tags {
     list-style: none;
@@ -318,7 +356,6 @@
     padding: 0.3rem 0.85rem;
     border-radius: 999px;
     font-size: 0.95rem;
-    margin: 0;
   }
 
   /* Contact */
@@ -366,7 +403,6 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#involvement">Involvement</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -408,83 +444,77 @@
     <div class="wrap">
       <h2 class="section-title">Experience</h2>
 
-      <article class="card">
-        <h3>Research and Development Intern</h3>
-        <p class="meta">Athari Biosciences &middot; Sterling, VA &middot; June 2025 to August 2026</p>
-        <ul>
-          <li>Spent 300+ hours working with the Chief Scientific Officer.</li>
-          <li>Engineered a lentiviral vector designed to reduce muscle atrophy in microgravity environments.</li>
-          <li>Was selected to present my findings at the Annual Biomedical Research Conference for Minoritized Scientists (ABRCMS).</li>
-        </ul>
-        <p class="card-link"><a href="https://www.loudounnow.com/business/sterling-startup-trains-next-generation-of-bioengineers-scientists/article_32fb1d8e-76c9-4241-9f6d-52e31c149473.html" target="_blank" rel="noopener noreferrer">Read the Loudoun Now article about Athari Biosciences</a></p>
-      </article>
+      <div class="role">
+        <h3>Athari Biosciences</h3>
+        <p class="meta">Research and Development Intern &middot; Sterling, VA &middot; June 2025 to August 2026</p>
+        <div class="copy">
+          <p>I learned that astronauts can lose a lot of muscle and bone in the first months of a space trip. I wanted to help fix that. My background was in aerospace, so I emailed Athari's CEO and pitched myself and my project. After an interview, I joined the lab. My idea started as a mechanical engineering project. The team showed me that to help the human body, I needed to understand it at the molecular level. So I learned biology.</p>
+          <ul>
+            <li>Spent 300+ hours working with the Chief Scientific Officer.</li>
+            <li>Engineered a lentiviral vector designed to reduce muscle atrophy in microgravity environments.</li>
+            <li>Was selected to present my findings at the Annual Biomedical Research Conference for Minoritized Scientists (ABRCMS).</li>
+          </ul>
+          <p><a href="https://www.loudounnow.com/business/sterling-startup-trains-next-generation-of-bioengineers-scientists/article_32fb1d8e-76c9-4241-9f6d-52e31c149473.html" target="_blank" rel="noopener noreferrer">Read the Loudoun Now article about Athari Biosciences</a></p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+          <img src="athari-1.jpg" alt="A fluorescence microscope with a dish of cells on the stage and glowing green cells on the screen">
+          </figure>
+          <figure class="shot">
+          <img src="athari-2.jpg" alt="Microscope image of cells glowing green under fluorescence">
+          </figure>
+          <figure class="shot">
+          <img src="athari-3.jpg" alt="Me next to my research poster on gene therapy for muscle loss in microgravity">
+          </figure>
+        </div>
+      </div>
 
-      <article class="card">
-        <h3>Laboratory Research Assistant</h3>
-        <p class="meta">George Mason University, Mechanical Engineering &middot; Fairfax, VA &middot; June 2025 to August 2026</p>
-        <ul>
-          <li>Worked with a faculty advisor to engineer biosensor components for real-time monitoring of muscle atrophy in microgravity environments.</li>
-          <li>Contributed to an interdisciplinary exoskeleton design project. The goal was to assist motor function for Parkinson's Disease patients.</li>
-        </ul>
-      </article>
+      <div class="role">
+        <h3>Caelus Rocketry</h3>
+        <p class="meta">Propulsion Subteam Lead &middot; Fairfax, VA &middot; October 2024 to June 2026</p>
+        <div class="copy">
+          <p>Caelus Rocketry is a student team with a big mission. It wants to be the first high school team to launch a liquid-fueled rocket to space. I led the propulsion subteam. I directed the technical design and testing protocols for Callisto Engine 1.5.</p>
+          <ul>
+            <li>Led propulsion system development for Callisto Engine 1.5.</li>
+            <li>Oversaw static fire testing of Callisto Engine 1, an ethanol and nitrous-oxide bipropellant engine, in October 2025.</li>
+            <li>Presented propulsion research and testing results at George Mason University Space Day.</li>
+          </ul>
+        </div>
+        <div class="shots">
+        <figure class="shot">
+        <img src="caelus-1.jpg" alt="A 3D design of a rocket engine nozzle">
+        </figure>
+        <figure class="shot">
+        <img src="caelus-2.jpg" alt="A machined metal engine part with bolts and a fitting, resting on a cinder block outdoors">
+        </figure>
+        <figure class="shot">
+        <img src="caelus-3.jpg" alt="Hands holding a machined metal nozzle with a flange">
+        </figure>
+        </div>
+      </div>
 
-      <article class="card">
-        <h3>Radiation Specialist, Human Factors Team</h3>
-        <p class="meta">Virginia Aerospace Science and Technology Scholars Academy &middot; NASA Langley Research Center &middot; July 26 to August 1, 2025</p>
-        <ul>
-          <li>Led radiation protection research for a Mars mission design project. I looked at cosmic ray exposure and worked on crew shielding strategies.</li>
-          <li>Worked with NASA scientists and engineers through hands-on activities, technical seminars, and facility tours.</li>
-        </ul>
-      </article>
+      <div class="role">
+        <h3>M-HEAL</h3>
+        <p class="meta">Technical Subteam Member &middot; Project Brevara &middot; University of Michigan</p>
+        <div class="copy">
+          <p>I'm a technical subteam member on an M-HEAL team at Michigan. Our team is designing a ventilator for under-resourced hospitals and ambulances in the Dominican Republic.</p>
+        </div>
+        <div class="shots">
+         <figure class="shot">
+          <img src="mheal-1.jpg" alt="Two views of a 3D model of a metal frame with two curved arms">
+         </figure>
+         <figure class="shot">
+          <img src="mheal-2.jpg" alt="Engineering drawing of an aluminum motor plate with a table of hole positions">
+         </figure>
+         <figure class="shot">
+          <img src="mheal-3.jpg" alt="A manufacturing plan table listing each machining step, machine, tool, and speed">
+         </figure>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="involvement">
-    <div class="wrap">
-      <h2 class="section-title">Leadership and Involvement</h2>
-
-      <article class="card">
-        <h3>Propulsion Subteam Lead</h3>
-        <p class="meta">Caelus Rocketry Team &middot; Fairfax, VA &middot; October 2024 to June 2026</p>
-        <ul>
-          <li>Led propulsion system development for Callisto Engine 1.5. This included technical design and testing protocols.</li>
-          <li>The team's mission is to become the first high school team to launch a liquid-fueled rocket to space.</li>
-          <li>Oversaw static fire testing of Callisto Engine 1, an ethanol and nitrous-oxide bipropellant engine, in October 2025.</li>
-          <li>Presented propulsion research and testing results at George Mason University Space Day.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>President and Member</h3>
-        <p class="meta">Lightridge Girls in STEM Club &middot; Aldie, VA &middot; August 2024 to June 2026</p>
-        <ul>
-          <li>Led volunteer-driven STEM outreach for 1,000+ elementary and middle school students. We ran interactive workshops on topics like chemical reactions.</li>
-          <li>Organized fundraising to keep our programs running.</li>
-          <li>Built partnerships with organizations including Virginia Girls in STEM and Women in BIO for networking and career resources.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Executive Team Director and Competitor</h3>
-        <p class="meta">DECA &middot; Aldie, VA &middot; August 2022 to June 2026</p>
-        <ul>
-          <li>Organized events including practice sessions, workshops, and meetings.</li>
-          <li>Coordinated school-wide participation in regional and state competitions. I also competed at the international level.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Vice President and Competitor, Aerospace</h3>
-        <p class="meta">Lightridge High School First Competitive Science Olympiad Team &middot; Aldie, VA &middot; August 2024 to June 2026</p>
-        <ul>
-          <li>Coordinated team logistics and competition prep. This included organizing practices, managing equipment, and mentoring teammates.</li>
-          <li>Helped with fundraising and team communications.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section id="projects" class="alt">
+  <section id="projects">
     <div class="wrap">
       <h2 class="section-title">Projects and Highlights</h2>
 
@@ -513,7 +543,7 @@
 
       <h3 class="subhead">Awards and recognition</h3>
       <div class="card">
-        <ul class="award-list">
+        <ul>
           <li>Top 100 Emerging Innovators of 2026</li>
           <li>2nd place at the DECA State Competition and international competitor (2023, 2024, and 2025)</li>
           <li>VHSL State Championship in debate (2026)</li>
@@ -526,7 +556,7 @@
     </div>
   </section>
 
-  <section id="skills">
+  <section id="skills" class="alt">
     <div class="wrap">
       <h2 class="section-title">Skills</h2>
 
